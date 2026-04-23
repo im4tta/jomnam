@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Embedded Kantumruy Pro Fonts ─────────────────────────────────────────── */
+
+@font-face {
+  font-family: 'Kantumruy Pro';
+  src: url('/fonts/KantumruyPro-Variable.ttf') format('truetype-variations');
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kantumruy Pro';
+  src: url('/fonts/KantumruyPro-Italic-Variable.ttf') format('truetype-variations');
+  font-weight: 100 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+  background-color: #1A2420;
+  font-family: 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html.dark {
+  color-scheme: dark;
+  background-color: #0D1714;
+}
+
+body {
+  font-family: 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+  font-feature-settings: "kern" 1;
+  text-rendering: optimizeLegibility;
+  line-height: 1.6;
+}
+
+/* Force Khmer font for all text */
+* {
+  font-family: 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+}
+
+/* ─── Scrollbar Styles ───────────────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(74, 124, 111, 0.3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(74, 124, 111, 0.5); }
+
+html.dark ::-webkit-scrollbar-thumb { background: rgba(74, 124, 111, 0.4); }
+html.dark ::-webkit-scrollbar-thumb:hover { background: rgba(74, 124, 111, 0.6); }
+
+/* ─── Selection ──────────────────────────────────────────────────────────── */
+
+::selection {
+  background: rgba(74, 124, 111, 0.25);
+  color: inherit;
+}
+
+/* ─── Form Elements ────────────────────────────────────────────────────────── */
+
+textarea { resize: none; }
+button { cursor: pointer; }
+input::placeholder, textarea::placeholder { color: #B0A898; }
+
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+.animate-fadeUp {
+  animation: fadeUp .25s ease both;
+}
+
+.animate-cIn {
+  animation: cIn .3s ease both;
+}
